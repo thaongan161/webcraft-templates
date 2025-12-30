@@ -27,7 +27,7 @@ export default function Home() {
           </h1>
 
           <p className="mt-6 text-gray-400 text-lg">
-            Launch stunning websites faster — with AI-ready templates or tailored expert builds.
+            Launch stunning websites faster — with already templates or tailored expert builds.
           </p>
 
           <div className="mt-10 flex gap-4 justify-center">

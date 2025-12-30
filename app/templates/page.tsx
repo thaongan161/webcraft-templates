@@ -1,29 +1,30 @@
-import { templates } from "@/data/templates";
+"use client";
+
+import { useState } from "react";
+import TemplateSidebar from "@/components/templates/TemplateSidebar";
+import TemplateGrid from "@/components/templates/TemplateGrid";
 
 export default function TemplatesPage() {
+  const [activeType, setActiveType] = useState("company");
+
   return (
-    <section className="px-6 py-16">
-      <h2 className="text-3xl font-bold mb-8">Website Templates</h2>
+    <main className="min-h-screen bg-black text-white pt-28">
+      <div className="max-w-7xl mx-auto px-6">
+        <h1 className="text-3xl font-semibold mb-10">
+          Website Templates
+        </h1>
 
-      <div className="grid md:grid-cols-3 gap-6">
-        {templates.map((t) => (
-          <div key={t.slug} className="border rounded-xl p-6">
-            <h3 className="text-xl font-semibold">{t.title}</h3>
-            <p className="text-gray-600 mt-2">{t.description}</p>
+        <div className="flex flex-col md:flex-row gap-8">
+          <TemplateSidebar
+            active={activeType}
+            onChange={setActiveType}
+          />
 
-            <p className="mt-4 font-medium">{t.price}</p>
-
-            <div className="mt-6 flex gap-3">
-              <a href={`/templates/${t.slug}`} className="btn-primary">
-                View Demo
-              </a>
-              <a href="/contact" className="btn-outline">
-                Contact
-              </a>
-            </div>
-          </div>
-        ))}
+          <section className="flex-1">
+            <TemplateGrid type={activeType} />
+          </section>
+        </div>
       </div>
-    </section>
+    </main>
   );
 }
